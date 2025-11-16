@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import CourseCard from './components/CourseCard';
 import PdfCard from './components/PdfCard';
 import './globals.css';
+import LoadingPage from './loading/page';
 
 interface Props {
 

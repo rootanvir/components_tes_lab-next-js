@@ -1,5 +1,7 @@
+"use client"
 import React, { FC } from 'react';
 import { Calendar, Clock, Users, Star, User } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 interface Props {
   title: string;
@@ -31,6 +33,7 @@ const CourseCard: FC<Props> = ({
   level,
 }) => {
   const formatPrice = (v: number) => `৳${v.toLocaleString('en-BD')}`;
+  const router = useRouter();
 
   return (
     <div className="flex flex-col max-w-sm bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
@@ -111,7 +114,7 @@ const CourseCard: FC<Props> = ({
           <span className="text-xl font-bold text-gray-900">
             {formatPrice(price)}
           </span>
-          <button className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-lg hover:bg-orange-600 transition cursor-pointer">
+          <button className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-lg hover:bg-orange-600 transition cursor-pointer" onClick={() => router.push('/loading')}>
             Enroll Now
           </button>
         </div>
